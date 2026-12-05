@@ -7,7 +7,7 @@ on:
 jobs:
   release_apk:
     name: Build Release apk
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
 
     steps:
       - uses: actions/checkout@v2
@@ -37,7 +37,7 @@ jobs:
   upload_apk:
     name: Upload to Google Play
     needs: release_apk
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
 
     steps:
       - uses: actions/checkout@v1
